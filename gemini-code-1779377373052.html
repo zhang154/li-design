@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Li | Design & Experience Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #666666;
+            --border-color: #eaeaea;
+            --card-bg: #f7f7f7;
+            --card-hover: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        a:hover {
+            opacity: 0.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* 导航栏 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        /* 头部 Hero 区域 */
+        .hero {
+            margin: 100px 0 120px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            font-weight: 300;
+        }
+
+        /* 通用区块样式 */
+        section {
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            font-weight: 500;
+        }
+
+        /* 经历列表 */
+        .experience-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-title {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .exp-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* 技能标签 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: transparent;
+        }
+
+        /* 项目卡片 (Bento Box 风格) */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .work-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            background-color: var(--card-hover);
+            transform: translateY(-2px);
+        }
+
+        .work-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .work-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .work-meta {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .work-grid { grid-template-columns: 1fr; }
+            .experience-item { flex-direction: column; gap: 8px; }
+            .nav-links { display: none; } /* 移动端极简，可后续加汉堡菜单 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 导航 -->
+        <nav>
+            <div class="logo">Li.</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#works">Works</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- 头部 -->
+        <header class="hero">
+            <h1>构建教育叙事与<br>微观历史的体验架构。</h1>
+            <p>基于广州，工作辐射大湾区。我致力于将认知科学、自动化工程与沉浸式文本相结合，重塑学习与探索的边界。</p>
+        </header>
+
+        <!-- 经历 -->
+        <section id="experience">
+            <div class="section-header">01 / Experience</div>
+            
+            <div class="experience-item">
+                <div>
+                    <div class="exp-title">研学课程架构师 & 产品统筹</div>
+                    <div class="exp-desc">负责粤港澳大湾区研学路线的全链路开发，包含行程设计、SOP 制定与标准化学生手册编撰。</div>
+                </div>
+                <div class="exp-date">广州 / 大湾区</div>
+            </div>
+
+            <div class="experience-item">
+                <div>
+                    <div class="exp-title">体验系统开发者</div>
+                    <div class="exp-desc">搭建并维护自动化课程灵感系统，实现前沿教育资讯的数据抓取与结构化同步。</div>
+                </div>
+                <div class="exp-date">独立项目</div>
+            </div>
+            
+            <div class="experience-item">
+                <div>
+                    <div class="exp-title">微观历史策展人</div>
+                    <div class="exp-desc">主导《沙面档案》与《秦汉：黔首的视角》等沉浸式教育剧本的文献考据与世界观构建。</div>
+                </div>
+                <div class="exp-date">独立创制</div>
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section id="skills">
+            <div class="section-header">02 / Skills & Stack</div>
+            <div class="skills-container">
+                <div class="skill-tag">体验设计 (PBL / STEAM)</div>
+                <div class="skill-tag">游戏化机制构建</div>
+                <div class="skill-tag">布鲁姆认知分类学</div>
+                <div class="skill-tag">Python (v3.14.0 环境)</div>
+                <div class="skill-tag">API 数据同步 (GLM-4.7 / Bitable)</div>
+                <div class="skill-tag">Claude Code / Vercel 部署</div>
+                <div class="skill-tag">微观历史考据</div>
+            </div>
+        </section>
+
+        <!-- 作品集 -->
+        <section id="works">
+            <div class="section-header">03 / Selected Works</div>
+            <div class="work-grid">
+                
+                <div class="work-card">
+                    <div>
+                        <h3>《沙面档案》互动剧本</h3>
+                        <p>提取十九世纪真实历史切片，解构繁杂文献，打造以参与者为第一视角的微观历史体验。</p>
+                    </div>
+                    <div class="work-meta">Narrative Design</div>
+                </div>
+
+                <div class="work-card">
+                    <div>
+                        <h3>课程灵感系统平台</h3>
+                        <p>基于底层代码与 API 同步，构建从资讯抓取到研学方案落地的全链路自动化闭环。</p>
+                    </div>
+                    <div class="work-meta">System Engineering</div>
+                </div>
+
+                <div class="work-card">
+                    <div>
+                        <h3>大湾区研学架构：岭南根脉</h3>
+                        <p>融合 STEAM 理念，设计串联多城市的深度考察路线与活动 SOP。</p>
+                    </div>
+                    <div class="work-meta">Educational Travel</div>
+                </div>
+
+                <div class="work-card">
+                    <div>
+                        <h3>科技主题研学基地规划</h3>
+                        <p>统筹千人级别的硬件设施规划，设计以无人机和机甲为主题的航空航天吞吐体验体系。</p>
+                    </div>
+                    <div class="work-meta">Space & Logistics</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 底部/联系方式 -->
+        <footer id="contact">
+            <div>
+                <a href="mailto:hello@example.com">Get in touch ↗</a>
+            </div>
+            <div>
+                &copy; 2026 Li.
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
